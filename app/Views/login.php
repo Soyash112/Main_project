@@ -1,8 +1,3 @@
-
-<?php
-include('connections.php');
-?>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,7 +5,7 @@ include('connections.php');
 
     <style>
         body {
-            background-color: rgb(224, 233, 235);
+            background-color: rgb(249, 250, 250);
             font-family: Arial, sans-serif;
         }
 
@@ -83,7 +78,7 @@ include('connections.php');
 
             <h1>Create Account</h1>
 
-            <a href="signup.php">Sign up</a>
+            <a href="signup">Sign up</a>
 
             <br><br>
 
@@ -97,9 +92,9 @@ include('connections.php');
 
             <br><br>
 
-            <a href="updatepassword.php">Forget Password</a>
+            <!-- <a href="updatepassword.php">Forget Password</a>
 
-            <br><br>
+            <br><br> -->
 
             <button type="submit">Submit</button>
 
