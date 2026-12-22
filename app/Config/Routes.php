@@ -7,7 +7,7 @@
 
 
 $routes ->get('/', 'homeController::homepage');
-$routes-> get('signup', 'signupController::signupv');
-$routes-> post('signup/details', 'signupController::details');
+$routes-> get('signup', 'SignupController::signup');
 $routes ->get('login', 'loginController::login');
-$routes-> get('clientdashboard' , 'dashboardController:: clientdashboard');
+$routes-> post('signup', 'SignupController::details');
+$routes-> get('clientdashboard' , 'dashboardController::clientdashboard');

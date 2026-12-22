@@ -1,4 +1,6 @@
-
+<?php if (isset($validation)): ?>
+    <?= $validation->listErrors() ?>
+<?php endif; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -6,7 +8,7 @@
 
     <style>
         body {
-            background-color: #e0e9eb;
+            background-color: #feffff;
             font-family: Arial, sans-serif;
             padding: 20px;
         }
@@ -60,14 +62,18 @@
         button:hover {
             background-color: #157cc0;
         }
+        .warning{
+            color: red;
+        }
+        
     </style>
 
-    <script src="script.js"></script>
+    <!-- <script src="script.js"></script> -->
     </head>
 
     <body>
     <div>
-        <form class="form" action="signup" method="POST">
+        <form class="form" action="<?php echo base_url('signup') ?>" method="POST">
 
             <div class="div1">
 
@@ -82,30 +88,47 @@
             <label for="role">Join As</label>
             <select id="role" name="role" required>
             <option value="" disabled selected>Select Role</option>
-            <option value="admin">Admin</option>
-            <option value="client">Client</option>
+            <option value="1">Admin</option>
+            <option value="2">Client</option>
             </select>
 
             <?php if (isset($validation)) { ?>
              <p><?= $validation->getError('role'); ?></p>
             <?php }  ?>
 
+
             <br><br>
 
+
+
+            <span class="warning">*</span>
             <label for="firstName">Name</label><br>
             <input id="firstName" name="honorific" type="text" placeholder="Mr./Mrs./Ms." autocomplete="off">&nbsp&nbsp
-            <input id="firstName1" name="firstname1" type="text" placeholder="firstName" autocomplete="given-name">&nbsp&nbsp
-            <input id="lastName" name="lastName" type="text" placeholder="lastName" autocomplete="family-name">
+            <input id="firstName1" name="firstname" type="text" placeholder="firstName" autocomplete="given-name">&nbsp&nbsp
+            <input id="lastName" name="lastname" type="text" placeholder="lastName" autocomplete="family-name">
+
+            <?php if(isset($validation)){?>
+            <p class="error"><?= $validation->getError('honorific'); ?></p>
+            <p class="error"><?= $validation->getError('firstname'); ?></p>
+            <p class="error"><?= $validation->getError('lastName'); ?></p>
+                <?php } ?>
+
 
             <br><br>
 
+
+
+            <span class="warning">*</span>
             <label for="email">Email:</label><br>
-            <input id ="email" name="email" placeholder="example@gmail.com" autocomplete="email-address">
+            <input id ="email" name="email" placeholder="example@gmail.com" autocomplete="email-address">&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
 
             <?php if (isset($validation)) { ?>
              <p><?= $validation->getError('email'); ?></p>
             <?php }  ?>
 
+
+
+            <span class="warning">*</span>
             <label for="userName">Username: </label>
             <input id="userName" type="text" name="username" autocomplete="username" placeholder="abc@123">
             
@@ -113,17 +136,82 @@
             <p><?= $validation->getError('username'); ?></p>
             <?php }  ?>
 
+
+
             <br><br>
 
+
+
+            <span class="warning">*</span>
             <label for="password">Password: </label>
             <input id="password" type="password" name="password" autocomplete="new-password">
             <?php if (isset($validation)) { ?>
             <p><?= $validation->getError('password'); ?></p>
             <?php }  ?>
 
-            <br><br>
 
             <br><br>
+
+
+            <span class="warning">*</span>
+            <label for="confirmpassword">Confirm Password: </label>
+            <input id="confirmpassword" type="password" name="confirmPassword" autocomplete="new-password">
+            <?php if (isset($validation)) { ?>
+            <p><?= $validation->getError('confirmpassword'); ?></p>
+            <?php }  ?>
+
+
+            <br><br>
+
+
+            <span class="warning">*</span>
+            <label for="firstaddress"> First Line Address </label>
+            <input id ="firstaddress"  name="firstLineAddress" type="text" ><br>
+            <?php if (isset($validation)) { ?>
+            <p><?= $validation->getError('firstLineAddress'); ?></p>
+            <?php }  ?>
+
+
+            <br><br>
+
+            
+            <span class="warning">*</span>
+            <label for="secondaddress"> Second Line Address(city) </label>
+            <input id ="secondaddress"  name="secondLineAddress" type="text" ><br>
+            <?php if (isset($validation)) { ?>
+            <p><?= $validation->getError('secondLineAddress'); ?></p>
+            <?php }  ?>
+            
+             
+            <br><br>
+
+            <!-- <span class="warning">*</span>
+            <label for="state"> State: </label>
+            <input id ="state"  name="state" type="text" ><br> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             <button type="submit">Submit</button>
 
