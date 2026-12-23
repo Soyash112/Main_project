@@ -25,6 +25,8 @@ class SignupController extends BaseController
             'confirmPassword' => 'required|min_length[6]',
             'firstLineAddress' => 'required',
             'secondLineAddress' => 'required',
+            'state' => 'required',
+            'pincode' => 'required',
         ];
 
        
@@ -39,7 +41,7 @@ class SignupController extends BaseController
             echo "wrong Password";
             return;
         }
-        $newPassword = hash('sha256', $password);
+        $newPassword = password_hash($password, PASSWORD_DEFAULT);
         
     
         $gettingData = [
@@ -52,18 +54,20 @@ class SignupController extends BaseController
             'password' => $newPassword,
             'first_Line_Address' => $this->request->getPost('firstLineAddress'),
             'second_Line_Address' => $this->request->getPost('secondLineAddress'),
-
+            'State' => $this->request->getPost('state'),
+            'pincode' => $this->request->getPost('pincode'),
             
             ];
         
             if($userModel -> insert_user($gettingData)){
 
-            // if($gettingData['role'] == 'admin'){
-            //     return redirect() -> to('admindashboard');
-            // }else if($gettingData['role'] == 'client'){
-            //     return redirect() -> to('clientdashboard');
-            // }
-            echo "Data inserted successfully" ;
+            $session = session();
+                $session->set([
+                    'username' => $gettingData['username'],
+                    'role' => $gettingData['role']
+                ]);
+                 return redirect()->to('dashboard');
+            // echo "Data inserted successfully" ;
             }else{
                 echo "Invalid Data";
             }

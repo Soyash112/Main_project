@@ -18,9 +18,25 @@ class UserModel extends Model
         'password',
         'first_Line_Address',
         'second_Line_Address',
+        'State',
+        'pincode',
     ];
     public function insert_user($gettingData){
     
     return $this->insert( $gettingData);
     }
+
+    public function queryData($username){
+        return $this->where('username', $username)->first();
+    }
+
+    
+
+
+
+
+
+
+
+    
 }
