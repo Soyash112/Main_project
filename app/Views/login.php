@@ -74,11 +74,12 @@
 
 <body>
     <div class="div1">
-        <form class="form" action="login" method="POST">
+        <form class="form" action="<?php echo base_url('login') ?>" method="POST">
 
             <h1>Create Account</h1>
 
             <a href="signup">Sign up</a>
+            
 
             <br><br>
 
@@ -92,6 +93,8 @@
 
             <br><br>
 
+
+            
             <!-- <a href="updatepassword.php">Forget Password</a>
 
             <br><br> -->

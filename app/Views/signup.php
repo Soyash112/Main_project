@@ -65,6 +65,28 @@
         .warning{
             color: red;
         }
+        #state {
+           width: 250px;
+           padding: 12px;
+           border: 1px solid #ccc;
+           border-radius: 6px;
+           background-color: #ffffff;
+           color: #34495e;
+           font-size: 14px;
+           outline: none;
+           cursor: pointer;
+        }                   
+
+        #state:focus {
+           border-color: #3498db;
+           box-shadow: 0px 0px 5px rgba(52, 152, 219, 0.3);
+        }                   
+
+        #state option {
+           padding: 10px;
+           background-color: white;
+           color: #34495e;
+        }                   
         
     </style>
 
@@ -185,18 +207,36 @@
              
             <br><br>
 
-            <!-- <span class="warning">*</span>
+            <?php $states = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Andaman and Nicobar Islands', 'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry']; ?>
+
+            <span class="warning">*</span>
             <label for="state"> State: </label>
-            <input id ="state"  name="state" type="text" ><br> -->
+            <select id ="state" name="state" type="text" required>
+            <option value="" disabled selected>Select State</option>
+            <?php foreach($states as $state){ ?>
+            <option value="<?php echo $state ?>"><?php echo $state ?></option>
+            <?php } ?>
+            </select>
+
+
+            <br><br>
+
+
+            <span class="warning">*</span>
+            <label for="pincode"> Pincode </label>
+            <input id="pincode" type="text" name="pincode" pattern="[1-9][0-9]{5}" maxlength="6" required>
+            <?php if (isset($validation)) { ?>
+            <p><?= $validation->getError('pincode'); ?></p>
+            <?php }  ?>
+
+
+            <br><br>
 
 
 
-
-
-
-
-
-
+            <p>Already have a account 
+            <a href="login">Login</a>
+            </p>
 
 
 

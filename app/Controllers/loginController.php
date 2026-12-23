@@ -10,6 +10,45 @@ class loginController extends BaseController{
     public function login(){
        return view('login');
     }
+
+    public function checkdata(){
+        $userModel = new UserModel();
+
+        $username = $this->request->getPost('username');
+        $password = $this->request->getPost('password');
+        // $role = $this->request->getPost('role');
+
+        $userData = $userModel->queryData($username);
+
+        if($userData){
+            if(password_verify($password, $userData['password'])){
+                // echo "yes";
+                $session = session();
+                $session->set([
+                    'username' => $userData['username'],
+                    'role' => $userData['role']
+                ]);
+                 return redirect()->to('dashboard');
+
+                
+                
+                // if($role == 'admin'){
+
+                //     return redirect()->to('adminDashboard');
+
+                // }else if($role == 'client'){
+
+                //     return redirect()->to('clientDashboard');
+
+                // }
+            }else{
+                echo "Wrong Password";
+            }
+        }else{
+            echo "Invalid user";
+        }
+
+    }
 }
 
 
