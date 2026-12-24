@@ -67,6 +67,11 @@
         button:hover {
             background-color: #217dbb;
         }
+        .error {
+            color: red;
+            font-size: 13px;
+            display: block;
+        }
     </style>
 
     <script src="script.js"></script>
@@ -74,7 +79,7 @@
 
 <body>
     <div class="div1">
-        <form class="form" action="<?php echo base_url('login') ?>" method="POST">
+        <form class="form" onsubmit="return loginValidation()" action="<?php echo base_url('login') ?>" method="POST">
 
             <h1>Create Account</h1>
 
@@ -85,11 +90,13 @@
 
             <label for="userName">Username: </label>
             <input id="userName" type="text" name="username" autocomplete="username">
+            <span class="error" id="usernameError"></span>
 
             <br><br>
 
             <label for="password">Password: </label>
             <input id="password" type="password" name="password" autocomplete="new-password">
+            <span class="error" id="passwordError"></span>
 
             <br><br>
 

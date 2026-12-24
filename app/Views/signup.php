@@ -1,101 +1,18 @@
-<?php if (isset($validation)): ?>
-    <?= $validation->listErrors() ?>
-<?php endif; ?>
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Signup Page</title>
 
-    <style>
-        body {
-            background-color: #feffff;
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        .form {
-            width: 700px;
-            margin: 40px auto;
-            padding: 25px;
-            background-color: #ffffff;
-            border-radius: 15px;
-            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .div1 {
-            text-align: center;
-            color: #34495e;
-        }
-
-        label {
-            font-weight: bold;
-            color: #34495e;
-        }
-
-        input {
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            outline: none;
-        }
-        select{
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #3498db;
-        }
-
-        button {
-            padding: 10px 25px;
-            background-color: #3498db;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        button:hover {
-            background-color: #157cc0;
-        }
-        .warning{
-            color: red;
-        }
-        #state {
-           width: 250px;
-           padding: 12px;
-           border: 1px solid #ccc;
-           border-radius: 6px;
-           background-color: #ffffff;
-           color: #34495e;
-           font-size: 14px;
-           outline: none;
-           cursor: pointer;
-        }                   
-
-        #state:focus {
-           border-color: #3498db;
-           box-shadow: 0px 0px 5px rgba(52, 152, 219, 0.3);
-        }                   
-
-        #state option {
-           padding: 10px;
-           background-color: white;
-           color: #34495e;
-        }                   
-        
-    </style>
-
-    <!-- <script src="script.js"></script> -->
+    
+        <link rel="stylesheet" href="<?= base_url('CSS/signup.css') ?>">
+    
+     <script src="script.js"></script>
     </head>
 
     <body>
     <div>
-        <form class="form" action="<?php echo base_url('signup') ?>" method="POST">
+        <form class="form" onsubmit="return jsValidation()" action="<?php echo base_url('signup') ?>" method="POST">
 
             <div class="div1">
 
@@ -114,6 +31,7 @@
             <option value="2">Client</option>
             </select>
 
+            <span class="error" id="roleError"></span>
             <?php if (isset($validation)) { ?>
              <p><?= $validation->getError('role'); ?></p>
             <?php }  ?>
@@ -122,18 +40,31 @@
             <br><br>
 
 
+            <label>Name</label><br>
 
-            <span class="warning">*</span>
-            <label for="firstName">Name</label><br>
-            <input id="firstName" name="honorific" type="text" placeholder="Mr./Mrs./Ms." autocomplete="off">&nbsp&nbsp
-            <input id="firstName1" name="firstname" type="text" placeholder="firstName" autocomplete="given-name">&nbsp&nbsp
-            <input id="lastName" name="lastname" type="text" placeholder="lastName" autocomplete="family-name">
+            <input id="firstName" name="honorific" type="text"
+                placeholder="Mr./Mrs./Ms." autocomplete="off">
 
-            <?php if(isset($validation)){?>
-            <p class="error"><?= $validation->getError('honorific'); ?></p>
-            <p class="error"><?= $validation->getError('firstname'); ?></p>
-            <p class="error"><?= $validation->getError('lastName'); ?></p>
-                <?php } ?>
+            <span class="error" id="honorificError"></span>
+            <?php if (isset($validation)) { ?>
+                <p><?= $validation->getError('honorific'); ?></p>
+            <?php } ?>
+
+            <input id="firstName1" name="firstname" type="text"
+                placeholder="Firstname" autocomplete="given-name">
+
+            <span class="error" id="firstnameError"></span>
+            <?php if (isset($validation)) { ?>
+                <p><?= $validation->getError('firstname'); ?></p>
+            <?php } ?>
+
+            <input id="lastName" name="lastname" type="text"
+                placeholder="Lastname" autocomplete="family-name">
+
+            <span class="error" id="lastnameError"></span>
+            <?php if (isset($validation)) { ?>
+                <p><?= $validation->getError('lastname'); ?></p>
+            <?php } ?>
 
 
             <br><br>
@@ -144,6 +75,7 @@
             <label for="email">Email:</label><br>
             <input id ="email" name="email" placeholder="example@gmail.com" autocomplete="email-address">&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
 
+            <span class="error" id="emailError"></span>
             <?php if (isset($validation)) { ?>
              <p><?= $validation->getError('email'); ?></p>
             <?php }  ?>
@@ -154,6 +86,7 @@
             <label for="userName">Username: </label>
             <input id="userName" type="text" name="username" autocomplete="username" placeholder="abc@123">
             
+            <span class="error" id="usernameError"></span>
             <?php if (isset($validation)) { ?>
             <p><?= $validation->getError('username'); ?></p>
             <?php }  ?>
@@ -167,6 +100,9 @@
             <span class="warning">*</span>
             <label for="password">Password: </label>
             <input id="password" type="password" name="password" autocomplete="new-password">
+            
+
+            <span class="error" id="passwordError"></span>
             <?php if (isset($validation)) { ?>
             <p><?= $validation->getError('password'); ?></p>
             <?php }  ?>
@@ -178,8 +114,10 @@
             <span class="warning">*</span>
             <label for="confirmpassword">Confirm Password: </label>
             <input id="confirmpassword" type="password" name="confirmPassword" autocomplete="new-password">
+            
+            <span class="error" id="confirmPasswordError"></span>
             <?php if (isset($validation)) { ?>
-            <p><?= $validation->getError('confirmpassword'); ?></p>
+            <p><?= $validation->getError('confirmPassword'); ?></p>
             <?php }  ?>
 
 
@@ -189,6 +127,8 @@
             <span class="warning">*</span>
             <label for="firstaddress"> First Line Address </label>
             <input id ="firstaddress"  name="firstLineAddress" type="text" ><br>
+            
+            <span class="error" id="firstaddressError"></span>
             <?php if (isset($validation)) { ?>
             <p><?= $validation->getError('firstLineAddress'); ?></p>
             <?php }  ?>
@@ -200,6 +140,8 @@
             <span class="warning">*</span>
             <label for="secondaddress"> Second Line Address(city) </label>
             <input id ="secondaddress"  name="secondLineAddress" type="text" ><br>
+            
+            <span class="error" id="secondaddressError"></span>
             <?php if (isset($validation)) { ?>
             <p><?= $validation->getError('secondLineAddress'); ?></p>
             <?php }  ?>
@@ -217,11 +159,12 @@
             <option value="<?php echo $state ?>"><?php echo $state ?></option>
             <?php } ?>
             </select>
+            <span class="error" id="stateError"></span>
 
 
             <br><br>
 
-
+            <span class="error" id="pincodeError"></span>
             <span class="warning">*</span>
             <label for="pincode"> Pincode </label>
             <input id="pincode" type="text" name="pincode" pattern="[1-9][0-9]{5}" maxlength="6" required>
@@ -257,6 +200,8 @@
 
         </div>
     </form>
+
+    
     </div>
 </body>
 </html>

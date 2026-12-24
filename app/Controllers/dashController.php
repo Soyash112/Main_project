@@ -2,7 +2,8 @@
 
 
 namespace App\Controllers;
-use App\Models\UserModel;
+use App\Models\ProductModel;
+use App\Models\OrderModel;
 
 
 class dashController extends BaseController{
@@ -21,7 +22,16 @@ class dashController extends BaseController{
 
         } else if ($role == 2) {
 
-            return view('clientDashboard');
+            $productModel = new ProductModel();
+
+            $totalProducts = $productModel->totalproducts();
+
+            $orderModel = new OrderModel();
+
+            $totalOrders = $orderModel->totalOrders();
+
+
+            return view('clientDashboard' , ['totalProducts' => $totalProducts , 'totalOrders' => $totalOrders]);
 
         }else {
             return redirect()->to('login');
