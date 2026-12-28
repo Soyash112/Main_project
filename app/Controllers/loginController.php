@@ -26,7 +26,9 @@ class loginController extends BaseController{
                 $session = session();
                 $session->set([
                     'username' => $userData['username'],
-                    'role' => $userData['role']
+                    'role' => $userData['role'],
+                    'first_name' => $userData['first_name'],
+                    'last_name' => $userData['last_name']
                 ]);
                  return redirect()->to('dashboard');
 

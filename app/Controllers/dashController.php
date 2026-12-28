@@ -14,6 +14,9 @@ class dashController extends BaseController{
 
         $session = session();
 
+    //     print_r($session->get());
+    // exit;
+
         $role = $session->get('role');
 
         if ($role == 1) {
@@ -26,17 +29,21 @@ class dashController extends BaseController{
 
             $totalProducts = $productModel->totalproducts();
 
+            $topProducts = $productModel->topProducts();
+
             $orderModel = new OrderModel();
 
             $totalOrders = $orderModel->totalOrders();
 
 
-            return view('clientDashboard' , ['totalProducts' => $totalProducts , 'totalOrders' => $totalOrders]);
+            return view('clientDashboard' , ['totalProducts' => $totalProducts , 'totalOrders' => $totalOrders,'topProducts' => $topProducts]);
 
         }else {
             return redirect()->to('login');
         }
 
+
+        
         // $username = $this->request->getPost('username');
 
         // print($username);
@@ -46,6 +53,16 @@ class dashController extends BaseController{
 
         
     }
+
+    public function logout(){
+
+            $session = session();
+
+            $session->destroy();
+
+            return redirect()->to('/');
+
+        }
 }
 
 

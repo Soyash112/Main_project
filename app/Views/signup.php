@@ -42,24 +42,21 @@
 
             <label>Name</label><br>
 
-            <input id="firstName" name="honorific" type="text"
-                placeholder="Mr./Mrs./Ms." autocomplete="off">
+            <input id="firstName" name="honorific" type="text" placeholder="Mr./Mrs./Ms." autocomplete="off">
 
             <span class="error" id="honorificError"></span>
             <?php if (isset($validation)) { ?>
                 <p><?= $validation->getError('honorific'); ?></p>
             <?php } ?>
 
-            <input id="firstName1" name="firstname" type="text"
-                placeholder="Firstname" autocomplete="given-name">
+            <input id="firstName1" name="firstname" type="text" placeholder="Firstname" autocomplete="given-name">
 
             <span class="error" id="firstnameError"></span>
             <?php if (isset($validation)) { ?>
                 <p><?= $validation->getError('firstname'); ?></p>
             <?php } ?>
 
-            <input id="lastName" name="lastname" type="text"
-                placeholder="Lastname" autocomplete="family-name">
+            <input id="lastName" name="lastname" type="text" placeholder="Lastname" autocomplete="family-name">
 
             <span class="error" id="lastnameError"></span>
             <?php if (isset($validation)) { ?>
