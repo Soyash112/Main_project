@@ -2,7 +2,8 @@
 
 
 namespace App\Controllers;
-use App\Models\UserModel;
+use App\Models\ProductModel;
+use App\Models\OrderModel;
 
 
 class dashController extends BaseController{
@@ -13,6 +14,9 @@ class dashController extends BaseController{
 
         $session = session();
 
+    //     print_r($session->get());
+    // exit;
+
         $role = $session->get('role');
 
         if ($role == 1) {
@@ -21,12 +25,25 @@ class dashController extends BaseController{
 
         } else if ($role == 2) {
 
-            return view('clientDashboard');
+            $productModel = new ProductModel();
+
+            $totalProducts = $productModel->totalproducts();
+
+            $topProducts = $productModel->topProducts();
+
+            $orderModel = new OrderModel();
+
+            $totalOrders = $orderModel->totalOrders();
+
+
+            return view('clientDashboard' , ['totalProducts' => $totalProducts , 'totalOrders' => $totalOrders,'topProducts' => $topProducts]);
 
         }else {
             return redirect()->to('login');
         }
 
+
+        
         // $username = $this->request->getPost('username');
 
         // print($username);
@@ -36,6 +53,16 @@ class dashController extends BaseController{
 
         
     }
+
+    public function logout(){
+
+            $session = session();
+
+            $session->destroy();
+
+            return redirect()->to('/');
+
+        }
 }
 
 

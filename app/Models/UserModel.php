@@ -8,19 +8,7 @@ class UserModel extends Model
 {
     protected $table = 'user_details';
 
-    protected $allowedFields = [
-        'role',
-        'honorific',
-        'first_name',
-        'last_name',
-        'email',
-        'username',
-        'password',
-        'first_Line_Address',
-        'second_Line_Address',
-        'State',
-        'pincode',
-    ];
+    protected $allowedFields = ['role','honorific','first_name','last_name','email','username','password','first_Line_Address','second_Line_Address','State','pincode',];
     public function insert_user($gettingData){
     
     return $this->insert( $gettingData);
@@ -30,7 +18,7 @@ class UserModel extends Model
         return $this->where('username', $username)->first();
     }
 
-    
+
 
 
 
