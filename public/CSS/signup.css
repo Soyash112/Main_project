@@ -1,0 +1,89 @@
+body {
+    background-color: #feffff;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.form {
+    width: 700px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.div1 {
+    text-align: center;
+    color: #34495e;
+}
+
+label {
+    font-weight: bold;
+    color: #34495e;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #3498db;
+}
+
+button {
+    padding: 10px 25px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #157cc0;
+}
+
+.warning {
+    color: red;
+}
+
+#state {
+    width: 250px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #34495e;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+#state:focus {
+    border-color: #3498db;
+    box-shadow: 0px 0px 5px rgba(52, 152, 219, 0.3);
+}
+
+#state option {
+    padding: 10px;
+    background-color: white;
+    color: #34495e;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+    display: block;
+}

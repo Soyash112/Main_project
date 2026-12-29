@@ -59,12 +59,14 @@ class SignupController extends BaseController
             
             ];
         
-            if($userModel -> insert_user($gettingData)){
+            if($userModel -> insert_data($gettingData)){
 
             $session = session();
                 $session->set([
                     'username' => $gettingData['username'],
-                    'role' => $gettingData['role']
+                    'role' => $gettingData['role'],
+                    'first_name' => $gettingData['first_name'],
+                    'last_name' => $gettingData['last_name']
                 ]);
                  return redirect()->to('dashboard');
             // echo "Data inserted successfully" ;

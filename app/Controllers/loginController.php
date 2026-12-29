@@ -18,7 +18,7 @@ class loginController extends BaseController{
         $password = $this->request->getPost('password');
         // $role = $this->request->getPost('role');
 
-        $userData = $userModel->queryData($username);
+        $userData = $userModel->clientData($username);
 
         if($userData){
             if(password_verify($password, $userData['password'])){
@@ -26,7 +26,9 @@ class loginController extends BaseController{
                 $session = session();
                 $session->set([
                     'username' => $userData['username'],
-                    'role' => $userData['role']
+                    'role' => $userData['role'],
+                    'first_name' => $userData['first_name'],
+                    'last_name' => $userData['last_name']
                 ]);
                  return redirect()->to('dashboard');
 
