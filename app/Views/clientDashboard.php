@@ -14,14 +14,15 @@
         <div class="logo">📦 ProductHub</div>
         <div class="welcome">
             <span>
-            Welcome, <?php echo session()->get('first_name') . ' ' . session()->get('last_name');?>
+            Welcome, <?php echo esc(session()->get('first_name') . ' ' . session()->get('last_name'));?>
             </span>
             
         </div>
-        <a href="<?php echo base_url('logout'); ?>">Logout</a>
+        
         <a href="<?php echo base_url('products') ?>">Products</a>
         <a href="<?php echo base_url('orders') ?>">Orders</a>
         <a href="<?php echo base_url('setting') ?>">Settings</a>
+        <a href="<?php echo base_url('logout'); ?>">Logout</a>
         
 
 
@@ -40,7 +41,7 @@
 
                 <small>Total Products</small>
 
-                <h2><?php echo  $totalProducts ?></h2>
+                <h2><?php echo  esc($countOfProducts) ?></h2>
 
                 <p>Available products in the system</p>
 
@@ -51,7 +52,7 @@
 
                 <small>Total Orders</small>
 
-                <h2><?php echo $totalOrders ?></h2>
+                <h2><?php echo esc($totalOrders) ?></h2>
 
                 <p>Total orders in the system</p>
 
@@ -68,6 +69,7 @@
 
         <thead>
             <tr>
+            
                 <th>Product Name</th>
                 <th>GTIN</th>
                 <th>Price</th>
@@ -82,11 +84,13 @@
             <?php foreach ($topProducts as $product){ ?>
 
                 <tr>
-                    <td><?php echo $product['product_name'] ?></td>
-                    <td><?php echo $product['gtin'] ?></td>
-                    <td><?php echo $product['price'] ?></td>
-                    <td><?php echo $product['total_orders'] ?></td>
-                    <td><?php echo $product['available_stock'] ?></td>
+            
+                    <td><?php echo esc($product['product_name']) ?></td>
+                    <td><?php echo esc($product['gtin']) ?></td>
+                    <td>₹<?php echo esc($product['price']) ?></td>
+                    <td><?php echo esc($product['total_orders']) ?></td>
+                    <td><?php echo esc(($product['available_stock'] == 0 || $product['available_stock'] == null) ?'Out of Stock' :$product['available_stock']) ?></td>
+                    
                     
                     
                 </tr>
@@ -105,7 +109,7 @@
 
     <div class="footer">
 
-        © 2026 ProductHub. All Rights Reserved.
+        © <?php echo date('Y') ?> ProductHub. All Rights Reserved.
 
     </div>
 

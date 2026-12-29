@@ -18,7 +18,7 @@ class loginController extends BaseController{
         $password = $this->request->getPost('password');
         // $role = $this->request->getPost('role');
 
-        $userData = $userModel->queryData($username);
+        $userData = $userModel->clientData($username);
 
         if($userData){
             if(password_verify($password, $userData['password'])){

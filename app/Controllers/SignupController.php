@@ -59,7 +59,7 @@ class SignupController extends BaseController
             
             ];
         
-            if($userModel -> insert_user($gettingData)){
+            if($userModel -> insert_data($gettingData)){
 
             $session = session();
                 $session->set([

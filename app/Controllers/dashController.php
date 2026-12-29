@@ -27,7 +27,7 @@ class dashController extends BaseController{
 
             $productModel = new ProductModel();
 
-            $totalProducts = $productModel->totalproducts();
+            $totalProducts = $productModel->countOfProducts();
 
             $topProducts = $productModel->topProducts();
 
@@ -36,20 +36,12 @@ class dashController extends BaseController{
             $totalOrders = $orderModel->totalOrders();
 
 
-            return view('clientDashboard' , ['totalProducts' => $totalProducts , 'totalOrders' => $totalOrders,'topProducts' => $topProducts]);
+            return view('clientDashboard' , ['countOfProducts' => $totalProducts , 'totalOrders' => $totalOrders,'topProducts' => $topProducts]);
 
         }else {
             return redirect()->to('login');
         }
 
-
-        
-        // $username = $this->request->getPost('username');
-
-        // print($username);
-        // exit();
-        
-        // $checkUsername = $userModel->queryData($username);
 
         
     }

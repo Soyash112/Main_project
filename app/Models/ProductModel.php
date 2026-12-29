@@ -7,21 +7,21 @@ use CodeIgniter\Model;
 
 class ProductModel extends Model{
 
-    protected $table = 'product_details as p';
+    protected $table = 'product_details';
 
-    public function totalProducts(){
+    public function countOfProducts(){
 
-        return $this->where('is_deleted = 0')->countAllResults();
+        return $this->select('id, product_name, gtin, category_id, price, status, stocks, created_at, updated_at, is_deleted')->where('is_deleted = 0')->countAllResults();
     }
 
     public function topProducts(){
         
-        return $this->select('p.product_name,p.gtin, p.price,COUNT(od.order_id) AS total_count,p.stocks AS available_stock,SUM(od.quantity) AS total_orders')->join('order_details as od', 'p.id = od.product_id')->where('p.is_deleted = 0')->groupBy(['p.product_name', 'p.gtin', 'p.price', 'p.stocks'])->orderBy('total_orders', 'DESC')->limit(5)->get()->getResultArray();
+        return $this->select('product_details.product_name,product_details.gtin, product_details.price,COUNT(order_details.order_id) AS total_count,product_details.stocks AS available_stock,SUM(order_details.quantity) AS total_orders')->join('order_details', 'product_details.id = order_details.product_id')->where('product_details.is_deleted = 0')->groupBy(['product_details.product_name', 'product_details.gtin', 'product_details.price', 'product_details.stocks'])->orderBy('total_orders', 'DESC')->limit(5)->get()->getResultArray();
     }
 
-    public function allProducts(){
+    public function allProducts($limit, $offset){
         
-        return $this->select('p.product_name , p.price, SUM(od.quantity) AS total_quantity, p.status')->join('order_details as od','p.id = od.product_id','left')->where('p.is_deleted = 0')->groupBy(['p.product_name', 'p.price', 'p.status'])->get()->getResultArray() ;
+        return $this->select('product_details.product_name , product_details.price, product_details.stocks AS total_quantity, product_details.status')->where('product_details.is_deleted = 0')->limit($limit, $offset)->findAll();
     }
 
 }
