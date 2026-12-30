@@ -4,7 +4,7 @@
 <head>
     <title>Product Management System</title>
 
-    <link rel="stylesheet" href="<?= base_url('CSS/homepage.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('CSS/mainProject.css') ?>">
 </head>
 
 <body>

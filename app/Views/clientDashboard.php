@@ -4,7 +4,7 @@
 <head>
     <title>Client Dashboard - ProductHub</title>
 
-    <link rel="stylesheet" href="<?= base_url('CSS/clientDashboard.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('CSS/mainProject.css') ?>">
 </head>
 
 <body>
