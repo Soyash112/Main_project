@@ -4,7 +4,7 @@
 <head>
     <title>Orders - ProductHub</title>
 
-    <link rel="stylesheet" href="<?php echo base_url('CSS/mainProject.css') ?>">
+    <link rel="stylesheet" href="<?php echo base_url('css/style.css') ?>">
 </head>
 
 <body>
@@ -39,15 +39,15 @@
                     <tr>
                         <th>S.No</th>
                         <th>Order ID</th>
-                        <th>Product Name</th>
-                        <th>GTIN</th>
+                        <th>Product Name(gtin-id)</th>
                         <th>Quantity</th>
                         <th>Price</th>
                         <th>Total Amount</th>
                         <th>Customer Name</th>
-                        <th>Customer Address</th>
                         <th>Order Status</th>
                         <th>Order Date</th>
+                        <th>Update</th>
+                        <th>delete</th>
                     </tr>
                 </thead>
 
@@ -60,13 +60,13 @@
                             <td><?php echo $sNo++ ?></td>
 
                             <td>#<?php echo esc($order['order_number'])?></td>
-                            <td><?php echo esc($order['product_name']) ?></td>
-                            <td><?php echo esc($order['gtin'])?></td>
+                            <td><?php echo esc($order['product_name'])?> <br> 
+                            <?php echo esc($order['gtin'])?></td>
                             <td><?php echo esc($order['quantity']) ?></td>
                             <td>₹<?php echo esc($order['price'] )?></td>
                             <td>₹<?php echo esc($order['amount'])?></td>
-                            <td><?php echo esc($order['customer_name'])?></td>
-                            <td><?php echo esc($order['customer_address']) ?></td>
+                            <td><?php echo esc($order['customer_name'])?><br>
+                            <?php echo esc($order['customer_address']) ?></td>
                             <td><?php echo esc($order['order_status'])?></td>
                             <td><?php echo esc($order['order_date'])?></td>
 

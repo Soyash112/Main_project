@@ -4,7 +4,7 @@
 <head>
     <title>Products - ProductHub</title>
 
-    <link rel="stylesheet" href="<?php echo base_url('CSS/mainProject.css') ?>">
+    <link rel="stylesheet" href="<?php echo base_url('css/style.css') ?>">
    
     
 </head>
@@ -37,7 +37,8 @@
         <h1>Products Details</h1>
 
         <div class="products-table">
-
+            
+        
             <table>
 
                 <thead>
@@ -54,7 +55,6 @@
 
                 <tbody>
 
-                
 
                     <?php foreach ($allProducts as $product) { ?>
 
@@ -162,6 +162,6 @@
     </div>
 
 </div>
-<script src="<?php echo base_url('JS/updateProduct.js') ?>"></script>
+<script src="<?php echo base_url('js/script.js') ?>"></script>
 </body>
 </html>
