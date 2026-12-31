@@ -9,7 +9,7 @@ class ProductController extends BaseController
     {
         $productModel = new ProductModel();
 
-        $limit = 5;
+        $limit = 10;
 
         $page = $this->request->getGet('page') ?? 1;
 

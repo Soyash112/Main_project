@@ -3,8 +3,7 @@
 namespace App\Controllers;
 use App\Models\OrderModel;
 
-class OrderController extends BaseController
-{
+class OrderController extends BaseController {
     public function orders()
     {
         $orderModel = new OrderModel();
@@ -15,6 +14,7 @@ class OrderController extends BaseController
 
         $offset = ($currentPage-1) * $limitOfOrders;
         $sNo = $offset + 1;
+
         $filterGetorders['limitOfOrders'] = $limitOfOrders;
         $filterGetorders['offset'] = $offset;
         // $filterGetorders['orderSatus'] = $orderStatus;
