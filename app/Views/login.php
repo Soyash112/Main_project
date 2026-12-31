@@ -3,7 +3,7 @@
 <head>
     <title>Login Page</title>
 
-    <link rel="stylesheet" href="<?= base_url('CSS/login.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('CSS/mainProject.css') ?>">
 
     <script src="script.js"></script>
 </head>

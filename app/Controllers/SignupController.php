@@ -14,7 +14,7 @@ class SignupController extends BaseController
     public function details(){
         $userModel = new UserModel();
 
-        $data =[
+        $rules =[
             'role' => 'required',
             'honorific' => 'required',
             'firstname' => 'required',
@@ -30,7 +30,7 @@ class SignupController extends BaseController
         ];
 
        
-        if(!$this->validate($data)){
+        if(!$this->validate($rules)){
             return view('signup', [ 'validation' => $this->validator]);
         }
 
@@ -44,29 +44,29 @@ class SignupController extends BaseController
         $newPassword = password_hash($password, PASSWORD_DEFAULT);
         
     
-        $gettingData = [
-            'role' => $this->request->getPost('role'),
-            'honorific' => $this->request->getPost('honorific'),
-            'first_name' => $this->request->getPost('firstname'),
-            'last_name' => $this->request->getPost('lastname'),
-            'email' => $this->request->getPost('email'),
-            'username' => $this->request->getPost('username'),
+        $signupData = [
+            'role' => htmlspecialchars($this->request->getPost('role')),
+            'honorific' => htmlspecialchars($this->request->getPost('honorific')),
+            'first_name' => htmlspecialchars($this->request->getPost('firstname')),
+            'last_name' => htmlspecialchars($this->request->getPost('lastname')),
+            'email' => htmlspecialchars($this->request->getPost('email')),
+            'username' => htmlspecialchars($this->request->getPost('username')),
             'password' => $newPassword,
-            'first_Line_Address' => $this->request->getPost('firstLineAddress'),
-            'second_Line_Address' => $this->request->getPost('secondLineAddress'),
-            'State' => $this->request->getPost('state'),
-            'pincode' => $this->request->getPost('pincode'),
+            'first_Line_Address' => htmlspecialchars($this->request->getPost('firstLineAddress')),
+            'second_Line_Address' => htmlspecialchars($this->request->getPost('secondLineAddress')),
+            'State' => htmlspecialchars($this->request->getPost('state')),
+            'pincode' => htmlspecialchars($this->request->getPost('pincode')),
             
             ];
         
-            if($userModel -> insert_data($gettingData)){
+            if($userModel -> insertData($signupData)){
 
             $session = session();
                 $session->set([
-                    'username' => $gettingData['username'],
-                    'role' => $gettingData['role'],
-                    'first_name' => $gettingData['first_name'],
-                    'last_name' => $gettingData['last_name']
+                    'username' => $signupData['username'],
+                    'role' => $signupData['role'],
+                    'first_name' => $signupData['first_name'],
+                    'last_name' => $signupData['last_name']
                 ]);
                  return redirect()->to('dashboard');
             // echo "Data inserted successfully" ;

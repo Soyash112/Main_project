@@ -4,7 +4,7 @@
 <head>
     <title>Orders - ProductHub</title>
 
-    <link rel="stylesheet" href="<?php echo base_url('CSS/order.css') ?>">
+    <link rel="stylesheet" href="<?php echo base_url('CSS/mainProject.css') ?>">
 </head>
 
 <body>
@@ -15,7 +15,7 @@
 
         <div class="welcome">
             <span>
-                Welcome, <?php echo session()->get('first_name') . ' ' . session()->get('last_name') ?>
+                Welcome, <?php echo esc(session()->get('first_name') . ' ' . session()->get('last_name')) ?>
             </span>
         </div>
 

@@ -9,9 +9,9 @@ class UserModel extends Model
     protected $table = 'user_details';
 
     protected $allowedFields = ['role','honorific','first_name','last_name','email','username','password','first_Line_Address','second_Line_Address','State','pincode',];
-    public function insert_data($gettingData){
+    public function insertData($signupData){
     
-    return $this->insert( $gettingData);
+    return $this->insert( $signupData);
     }
 
     public function clientData($username){

@@ -5,7 +5,7 @@ namespace App\Controllers;
 
 use App\Models\UserModel;
 
-class loginController extends BaseController{
+class LoginController extends BaseController{
      
     public function login(){
        return view('login');
@@ -14,8 +14,8 @@ class loginController extends BaseController{
     public function checkdata(){
         $userModel = new UserModel();
 
-        $username = $this->request->getPost('username');
-        $password = $this->request->getPost('password');
+        $username = htmlspecialchars($this->request->getPost('username'));
+        $password = htmlspecialchars($this->request->getPost('password'));
         // $role = $this->request->getPost('role');
 
         $userData = $userModel->clientData($username);

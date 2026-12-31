@@ -5,7 +5,7 @@
     <title>Signup Page</title>
 
     
-        <link rel="stylesheet" href="<?= base_url('CSS/signup.css') ?>">
+        <link rel="stylesheet" href="<?= base_url('CSS/mainProject.css') ?>">
     
      <script src="script.js"></script>
     </head>

@@ -15,8 +15,13 @@ class OrderController extends BaseController
 
         $offset = ($currentPage-1) * $limitOfOrders;
         $sNo = $offset + 1;
+        $filterGetorders['limitOfOrders'] = $limitOfOrders;
+        $filterGetorders['offset'] = $offset;
+        // $filterGetorders['orderSatus'] = $orderStatus;
 
-        $dataOfOrders = $orderModel->orderDetails($limitOfOrders, $offset);
+
+
+        $dataOfOrders = $orderModel->orderDetails($filterGetorders);
 
         $totalOrders = $orderModel -> totalOrders();
 
